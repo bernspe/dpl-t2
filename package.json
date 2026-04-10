@@ -1,0 +1,75 @@
+{
+  "name": "@peterbernstein/shift-planner",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Embeddable Vue 3 shift planner component with pluggable persistence adapters",
+  "keywords": [
+    "vue",
+    "shift-planner",
+    "dienstplan",
+    "scheduling"
+  ],
+  "files": [
+    "dist",
+    "src/index.ts"
+  ],
+  "main": "./dist/shift-planner.cjs",
+  "module": "./dist/shift-planner.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/shift-planner.js",
+      "require": "./dist/shift-planner.cjs"
+    },
+    "./style.css": "./dist/shift-planner.css"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "run-p type-check \"build-only {@}\" --",
+    "build:lib": "vite build --config vite.lib.config.ts",
+    "preview": "vite preview",
+    "build-only": "vite build",
+    "type-check": "vue-tsc --build",
+    "lint": "run-s lint:*",
+    "lint:oxlint": "oxlint . --fix",
+    "lint:eslint": "eslint . --fix --cache",
+    "format": "prettier --write --experimental-cli src/",
+    "test": "TZ=UTC vitest run",
+    "test:watch": "TZ=UTC vitest",
+    "test:coverage": "TZ=UTC vitest run --coverage"
+  },
+  "peerDependencies": {
+    "pinia": ">=3.0.0",
+    "vue": ">=3.3.0"
+  },
+  "dependencies": {
+    "@vueuse/core": "^14.2.1",
+    "vue-draggable-plus": "^0.6.1"
+  },
+  "devDependencies": {
+    "@tsconfig/node24": "^24.0.4",
+    "@types/node": "^24.12.0",
+    "@vitejs/plugin-vue": "^6.0.4",
+    "@vue/eslint-config-typescript": "^14.7.0",
+    "@vue/test-utils": "^2.4.6",
+    "@vue/tsconfig": "^0.9.0",
+    "eslint": "^10.0.3",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-oxlint": "~1.51.0",
+    "eslint-plugin-vue": "~10.8.0",
+    "happy-dom": "^20.8.9",
+    "jiti": "^2.6.1",
+    "npm-run-all2": "^8.0.4",
+    "oxlint": "~1.51.0",
+    "prettier": "3.8.1",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1",
+    "vite-plugin-dts": "^4.5.4",
+    "vite-plugin-vue-devtools": "^8.0.7",
+    "vitest": "^4.1.4",
+    "vue-tsc": "^3.2.5"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}
