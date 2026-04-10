@@ -224,6 +224,16 @@ export const usePlannerStore = defineStore('planner', () => {
     catch (e) { error.value = e instanceof Error ? e.message : 'Speicherfehler' }
   }
 
+  async function saveShiftOrder(): Promise<void> {
+    markDirty()
+    try {
+      await Promise.all(data.value.shifts.map(s => _adapter.saveShift(s)))
+      markClean()
+    } catch (e) {
+      error.value = e instanceof Error ? e.message : 'Speicherfehler'
+    }
+  }
+
   async function updateShiftConfig(shiftId: string, weekConfig: ShiftWeekConfig): Promise<void> {
     const s = data.value.shifts.find(s => s.id === shiftId)
     if (!s) return
@@ -327,7 +337,7 @@ export const usePlannerStore = defineStore('planner', () => {
     ensureCell, getCell, setCell,
     assignPerson, removePersonFromCell,
     addPerson, removePerson,
-    addShift, removeShift,
+    addShift, removeShift, saveShiftOrder,
     updateShiftConfig, getShiftDayConfig, cellOverfull,
   }
 })

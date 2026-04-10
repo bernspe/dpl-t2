@@ -3,20 +3,30 @@
     <span class="shift-bar-label">Dienste:</span>
 
     <div class="shift-tags">
-      <span
-        v-for="shift in planner.shifts"
-        :key="shift.id"
-        class="shift-tag"
-        :style="{ background: shift.color + '22', borderColor: shift.color, color: shift.color }"
+      <VueDraggable
+        v-model="planner.data.shifts"
+        :group="{ name: 'shifts', pull: false, put: false }"
+        :animation="150"
+        ghost-class="shift-ghost"
+        class="shift-tags-inner"
+        @end="planner.saveShiftOrder()"
       >
-        {{ shift.name }}
-        <button
-          class="tag-gear"
-          :title="`${shift.name} konfigurieren`"
-          @click.stop="configuring = shift"
-        >⚙</button>
-        <button class="tag-del" @click="confirmRemove(shift.id)" title="Dienst löschen">×</button>
-      </span>
+        <span
+          v-for="shift in planner.data.shifts"
+          :key="shift.id"
+          class="shift-tag"
+          :style="{ background: shift.color + '22', borderColor: shift.color, color: shift.color }"
+        >
+          <span class="shift-drag-handle" title="Reihenfolge ändern">⠿</span>
+          {{ shift.name }}
+          <button
+            class="tag-gear"
+            :title="`${shift.name} konfigurieren`"
+            @click.stop="configuring = shift"
+          >⚙</button>
+          <button class="tag-del" @click="confirmRemove(shift.id)" title="Dienst löschen">×</button>
+        </span>
+      </VueDraggable>
 
       <button class="btn-sm add-shift" @click="showAdd = true">+ Dienst</button>
     </div>
@@ -54,6 +64,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import { VueDraggable } from 'vue-draggable-plus'
 import { usePlannerStore } from '../planner.store'
 import type { Shift, ShiftWeekConfig, ProgressResult } from '../planner.types'
 import ProgressIndicator from './ProgressIndicator.vue'
@@ -99,10 +110,18 @@ function onSaveConfig(shiftId: string, config: ShiftWeekConfig): void {
   color: var(--p-txt-muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em;
 }
 .shift-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; flex: 1; }
+.shift-tags-inner { display: contents; }
 .shift-tag {
-  display: flex; align-items: center; gap: 3px; padding: 3px 8px 3px 8px;
+  display: flex; align-items: center; gap: 3px; padding: 3px 8px 3px 6px;
   border-radius: 20px; border: 1px solid; font-size: 12px; font-weight: 600;
 }
+.shift-drag-handle {
+  cursor: grab; opacity: .45; font-size: 13px; line-height: 1; padding: 0 1px;
+  user-select: none;
+}
+.shift-drag-handle:hover { opacity: .9; }
+.shift-drag-handle:active { cursor: grabbing; }
+:global(.shift-ghost) { opacity: .35; }
 .tag-gear {
   background: none; border: none; color: inherit; cursor: pointer;
   font-size: 12px; opacity: .6; padding: 0 2px; line-height: 1;
